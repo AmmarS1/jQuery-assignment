@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>jQuery2</title>
+
+    <!-- Load jQuery library -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 80%;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px 18px;
+            font-size: 16px;
+            cursor: pointer;
+            background: #4a90e2;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+
+        table, th, td {
+            border: 1px solid #888;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background: #eee;
+        }
+
+        /* Spinner style */
+        #spinner {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border: 5px solid #ccc;
+            border-top: 5px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-top: 20px;
+        }
+
+        /* Spinner animation */
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>jQuery AJAX — Users Table</h2>
+
+    <button id="loadBtn">Load Users</button>
+
+    <!-- Spinner -->
+    <div id="spinner"></div>
+
+    <!-- Table -->
+    <table id="usersTable" style="display:none;">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>City</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <script>
+        $("#loadBtn").click(function () {
+
+            // Hide table and show spinner
+            $("#usersTable").hide();
+            $("#spinner").show();
+
+            // Delay before AJAX
+            setTimeout(function () {
+
+                $.ajax({
+                    url: "https://jsonplaceholder.typicode.com/users",
+                    method: "GET",
+
+                    success: function (data) {
+                        let rows = "";
+
+                        data.forEach(function (user) {
+                            rows += "<tr>" +
+                                    "<td>" + user.id + "</td>" +
+                                    "<td>" + user.name + "</td>" +
+                                    "<td>" + user.email + "</td>" +
+                                    "<td>" + user.address.city + "</td>" +
+                                    "</tr>";
+                        });
+
+                        $("#usersTable tbody").html(rows);
+
+                        // Hide spinner and show table
+                        $("#spinner").hide();
+                        $("#usersTable").show();
+                    },
+
+                    error: function () {
+                        $("#spinner").hide();
+                        alert("Error loading table data!");
+                    }
+                });
+
+            }, 1000);
+        });
+    </script>
+
+</body>
+</html>
